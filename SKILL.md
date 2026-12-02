@@ -136,26 +136,20 @@ The `sync_github` block in the CI templates is kept commented out as a fallback 
 **Preferred — `gh` + `glab` at project init:**
 
 ```bash
-# Homelab / CI-deploy projects (kpihx-labs org on both platforms)
-gh repo create kpihx-labs/<name> --public
-glab repo create kpihx-labs/<name> --public   # or: --group kpihx-labs
+# Every project (kpihx-labs org on both platforms, default branch main)
+git init -b main
+gh repo create kpihx-labs/<name> --private
+glab repo create kpihx-labs/<name> --private   # or: --group kpihx-labs ; public only on explicit KπX instruction
 
-# Set remotes (SSH — see k-git)
+# Set remotes (SSH — see k-git): exactly github + gitlab, never origin
 git remote add github git@github.com:kpihx-labs/<name>.git
 git remote add gitlab git@gitlab.com:kpihx-labs/<name>.git
 
-# Push both
+# Push both (manual agent action: GitLab first, then GitHub)
 make push
 ```
 
-```bash
-# Personal namespace (tools/MCPs not tied to homelab infra)
-gh repo create KpihX/<name> --public
-glab repo create kpihx/<name> --public
-git remote add github git@github.com:KpihX/<name>.git
-git remote add gitlab git@gitlab.com:kpihx/<name>.git
-```
-
+> Personal tools use the same `kpihx-labs` namespace — no `kpihx`/`KpihX` remote.
 > Once both remotes are set, `make push` keeps them in sync — no CI sync stage needed.
 
 ## Makefile.docker
@@ -164,7 +158,7 @@ Template: `assets/Makefile.docker`
 
 Targets: `up`, `down`, `restart`, `build`, `logs`, `ps`, `deploy`, `prune`, `shell`, `exec`
 
-> **Note in template:** merge with `k-git/assets/Makefile.{general,uv,npm-bun}` — copy relevant git targets (`push`, `push-tags`, `status`, `log`) into the project Makefile.
+> **Note in template:** merge with `k-git/assets/Makefile.git`, `k-project/assets/Makefile.uv` or `k-project/assets/Makefile.npm-bun` — copy relevant git targets (`push`, `push-tags`, `status`, `log`) into the project Makefile.
 
 ## Traefik URL Convention
 

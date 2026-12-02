@@ -123,7 +123,7 @@ deploy_homelab:
 #     - |
 #       curl -fsS -H "Authorization: token ${GITHUB_TOKEN}" \
 #            -X POST \
-#            -d "{\"name\":\"${REPO_NAME}\", \"private\":false}" \
+#            -d "{\"name\":\"${REPO_NAME}\", \"private\":true}" \
 #            https://api.github.com/orgs/${GITHUB_ORG}/repos || true
 #     - git remote add github https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_ORG}/${REPO_NAME}.git || \
 #       git remote set-url github https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_ORG}/${REPO_NAME}.git

@@ -1,12 +1,12 @@
 # Makefile.docker — Docker management targets
 #
 # ⚠️  MERGE INSTRUCTIONS: This Makefile is a standalone Docker management template.
-#     When setting up a full project, MERGE with one of the k-git Makefile templates:
-#       - k-git/templates/Makefile.general   (scripts, misc)
-#       - k-git/templates/Makefile.uv        (Python uv package)
-#       - k-git/templates/Makefile.npm-bun   (JS/TS bun package)
-#     Copy the git targets (push, push-tags, status, log) from k-git template into
-#     the project Makefile alongside these Docker targets.
+#     When setting up a full project, MERGE with the actual Makefile templates:
+#       - k-git/assets/Makefile.git         (baseline git targets)
+#       - k-project/assets/Makefile.uv      (Python uv package)
+#       - k-project/assets/Makefile.npm-bun (JS/TS bun package)
+#     Copy the git targets (push, push-tags, status, log) into the project Makefile
+#     alongside these Docker targets.
 
 .DEFAULT_GOAL := help
 PROJECT       := $(shell basename $(CURDIR))  # override: make PROJECT=my-name up
