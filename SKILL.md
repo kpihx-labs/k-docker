@@ -99,7 +99,8 @@ Templates:
 | `TELEGRAM_CHAT_IDS` | ✓ | ✓ | Telegram notification targets |
 | `POSTGRES_PASSWORD` | ✓ | ✓ | Shared server postgres password |
 | `TELEGRAM_PVE_TOKEN` | ✓ | ✓ | PVE Telegram bot token |
-| `TELEGRAM_DOCKERHOST_TOKEN` | ✓ | ✓ | Docker host Telegram bot token |
+| `TELEGRAM_PVE_DEBIAN_TOKEN` | ✓ | ✓ | PVE Debian (Fluid carrier) Telegram bot token |
+| `TELEGRAM_DEFAULT_TOKEN` | ✓ | ✓ | Default bot token (supersedes legacy `TELEGRAM_DOCKERHOST_TOKEN` after CT 100 retirement) |
 
 **Project-specific vars** — create per project in GitLab **Settings → CI/CD → Variables** (or via CLI):
 
