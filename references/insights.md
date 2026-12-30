@@ -16,3 +16,5 @@ Purpose: autonomous runtime memory for this skill domain to avoid repeated mista
 - Cross-platform "GUI from container to host" is not truly agnostic. Native Zenity/X11 is a Linux overlay; portable approval should be a browser-based localhost UI or a small host companion app.
 - For MCP servers consumed over stdio, Docker should usually be **one invocation = one container**. A resident `serve` container plus `docker exec` recreates daemon lifecycle bugs, stale state, and port contention that do not exist with `docker run --rm`.
 - If a containerized workflow must expose a localhost approval UI, the host wrapper should own port selection and browser opening. Fixed container-level ports become a shared global lock across agents and one-shot commands.
+
+- Selkies 2.3.2 host-network ICE can nominate tunnel addresses even with a localhost HTTPS listener. For direct LAN use, configure an empty RTC iceServers list, ICE-lite and a fixed UDP mux, then constrain candidate gathering to the selected interface and verify the nominated pair from Chromium.
