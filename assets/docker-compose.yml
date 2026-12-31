@@ -3,7 +3,7 @@
 # Secrets are injected at deploy time via CI → generated .env file.
 # Local dev overrides go in docker-compose.override.yml (never committed with values).
 #
-# See also: k-docker/assets/ templates + k-dockerhost for traefik, postgres and host patterns.
+# See also: k-docker/assets/ templates + your-container-host for traefik, postgres and host patterns.
 
 name: project-name   # used as compose project name: docker compose -p project-name
 
@@ -38,7 +38,7 @@ services:
       - "traefik.enable=true"
 
       # ── Public router (HTTPS via Cloudflare / certresolver) ────────────────
-      - "traefik.http.routers.project-name-private.rule=Host(`project-name.kpihx-labs.com`)"
+      - "traefik.http.routers.project-name-private.rule=Host(`project-name.example.com`)"
       - "traefik.http.routers.project-name-private.entrypoints=websecure"
       - "traefik.http.routers.project-name-private.tls=true"
       - "traefik.http.routers.project-name-private.tls.certresolver=myresolver"

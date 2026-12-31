@@ -3,7 +3,7 @@
 # PLACEHOLDERS TO REPLACE:
 #   PROJECT_NAME   → e.g. "whats-mcp"           (compose project name, container name)
 #   PORT           → e.g. "8092"                (app HTTP port inside container)
-#   SERVICE_NAME   → e.g. "whats"               (subdomain: SERVICE_NAME.kpihx-labs.com)
+#   SERVICE_NAME   → e.g. "whats"               (subdomain: SERVICE_NAME.example.com)
 #   SECRET_ONE     → e.g. "LINKEDIN_CLIENT_ID"  (project-specific GitLab CI var)
 #   HEALTH_CMD     → health check inside container, e.g.:
 #                    bun -e "fetch('http://127.0.0.1:PORT/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
@@ -70,7 +70,7 @@ deploy_homelab:
     - echo "PROJECT_NAME_HTTP_PATH=/mcp" >> .env
 
     # ── URLs ───────────────────────────────────────────────────────────────────
-    - echo "PROJECT_NAME_PUBLIC_URL=https://SERVICE_NAME.kpihx-labs.com" >> .env
+    - echo "PROJECT_NAME_PUBLIC_URL=https://SERVICE_NAME.example.com" >> .env
     - echo "PROJECT_NAME_FALLBACK_URL=https://SERVICE_NAME.homelab" >> .env
 
     # ── Telegram notifications (optional) ──────────────────────────────────────

@@ -14,7 +14,7 @@ allowed-tools: Bash(*), "*"
 
 > **Related skills:** `k-git` (push, Makefiles, remotes) · `k-project` (init, naming, config)
 > **Templates:** inspiration and baseline — adapt freely to project specifics; never follow blindly.
-> **Concrete examples:** check `~/Labs/KpihX-Labs/k-homelab-presentation/techskills/assets/` (polytask, wa-bot docker-compose are symlinks to real projects) — browse via `k-qmd` or `ls`.
+> **Concrete examples:** check `~/Labs/<workspace>/docs/assets/` (docker-compose examples are symlinks to real projects) — browse via `k-qmd` or `ls`.
 
 ## When to Load
 
@@ -98,9 +98,9 @@ Templates:
 | `WHATSAPP_CHAT_IDS` | ✓ | ✓ | Telegram/WA notification targets |
 | `TELEGRAM_CHAT_IDS` | ✓ | ✓ | Telegram notification targets |
 | `POSTGRES_PASSWORD` | ✓ | ✓ | Shared server postgres password |
-| `TELEGRAM_PVE_TOKEN` | ✓ | ✓ | PVE Telegram bot token |
-| `TELEGRAM_PVE_DEBIAN_TOKEN` | ✓ | ✓ | PVE Debian (Fluid carrier) Telegram bot token |
-| `TELEGRAM_DEFAULT_TOKEN` | ✓ | ✓ | Default bot token (supersedes legacy `TELEGRAM_DOCKERHOST_TOKEN` after CT 100 retirement) |
+| `TELEGRAM_<SERVER>_TOKEN` | ✓ | ✓ | Hypervisor Telegram bot token |
+| `TELEGRAM_<VM>_TOKEN` | ✓ | ✓ | VM Telegram bot token |
+| `TELEGRAM_DEFAULT_TOKEN` | ✓ | ✓ | Default bot token (supersedes legacy `TELEGRAM_<LEGACY_HOST>_TOKEN` after CT 100 retirement) |
 
 **Project-specific vars** — create per project in GitLab **Settings → CI/CD → Variables** (or via CLI):
 
@@ -165,7 +165,7 @@ Targets: `up`, `down`, `restart`, `build`, `logs`, `ps`, `deploy`, `prune`, `she
 
 | Context | Pattern |
 |---------|---------|
-| Public HTTPS | `<service>.kpihx-labs.com` |
+| Public HTTPS | `<service>.example.com` |
 | Internal VPN | `<service>.homelab` |
 | Port | declared in `loadbalancer.server.port` |
 

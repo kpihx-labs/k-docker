@@ -4,7 +4,7 @@
 #   PROJECT_NAME   → e.g. "tick-mcp"            (compose project name, container name)
 #   PACKAGE_NAME   → e.g. "tick_mcp"            (Python import name)
 #   PORT           → e.g. "8091"                (app HTTP port inside container)
-#   SERVICE_NAME   → e.g. "tick"                (subdomain: SERVICE_NAME.kpihx-labs.com)
+#   SERVICE_NAME   → e.g. "tick"                (subdomain: SERVICE_NAME.example.com)
 #   SECRET_ONE     → e.g. "TICKTICK_API_TOKEN"  (project-specific GitLab CI var)
 #   SMOKE_TEST_CMD → e.g. "curl -fsS http://127.0.0.1:PORT/health"
 #
@@ -81,7 +81,7 @@ deploy_homelab:
     - echo "PROJECT_NAME_HTTP_MCP_PATH=/mcp" >> .env
 
     # ── URLs ───────────────────────────────────────────────────────────────────
-    - echo "PROJECT_NAME_PUBLIC_BASE_URL=https://SERVICE_NAME.kpihx-labs.com" >> .env
+    - echo "PROJECT_NAME_PUBLIC_BASE_URL=https://SERVICE_NAME.example.com" >> .env
     - echo "PROJECT_NAME_FALLBACK_BASE_URL=https://SERVICE_NAME.homelab" >> .env
 
     # ── Telegram notifications (optional) ──────────────────────────────────────
