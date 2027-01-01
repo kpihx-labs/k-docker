@@ -79,6 +79,10 @@ Key rules:
 
 ## GitLab CI/CD
 
+> **Fluid-managed apps (mandatory):** use the centralized 5-stage contract in
+> `Fluid centralized CI contract` below; the legacy templates and pipeline
+> structure retained in this section are historical for non-Fluid projects.
+
 Templates:
 - `assets/.gitlab-ci.uv.yml` — Python/uv projects (validate with `ghcr.io/astral-sh/uv:python3.12-bookworm-slim`, pytest, health via `curl`)
 - `assets/.gitlab-ci.bun.yml` — Bun/TS projects (validate with `oven/bun:1-slim`, `bun test`, health via `bun -e fetch`)
@@ -131,6 +135,39 @@ sync     (shared runner, legacy)         → ⚠️ LEGACY — see Repo Creation
 The CI sync approach (force-push via `GITHUB_TOKEN`) was used when `gh` org access wasn't available. The preferred approach is to create the GitHub mirror directly with `gh` at project init and push normally via `make push` (see k-git).
 
 The `sync_github` block in the CI templates is kept commented out as a fallback only.
+
+### Fluid centralized CI contract (STRICT, ZERO BYPASS, GRAVÉ)
+
+Every app managed by Fluid includes the shared template and nothing else. Minimal
+`.gitlab-ci.yml` contract:
+
+```yaml
+include:
+  - project: 'kpihx-labs/fluid'
+    file: '/assets/ci-templates/docker-compose.yml'
+
+variables:
+  FLUID_STACK: "<stack>"
+  FLUID_CARRIERS: "<carrier-a>,<carrier-b>"
+  COMPOSE_PROJECT: "fluid-<stack>"
+  FLUID_HEALTH_CONTAINER: "<container>"
+```
+
+- **Centralized 5 stages:** `build -> test -> deploy -> place -> verify` from
+  `~k/fluid/assets/ci-templates/docker-compose.yml`. `deploy` picks the first
+  online carrier, auto-infers Traefik `Host(...)`, and registers
+  `host`/`exposure`/`verify_path`; `verify` ALWAYS runs on main (endpoint probe
+  plus fleet-wide `tests/test_network_matrix.py --live` in the `fluid` container).
+- **Zero redundant boilerplate:** no duplicated stages, no custom `verify` job,
+  no mandatory `FLUID_VERIFY_URL`, no `CI_RUNNER_TAG`, no default-equal
+  `FLUID_PLACEMENT` / `FLUID_REPLICATION_MODE` overrides.
+- **Only permitted overrides, strictly when needed:** `FLUID_VERIFY_PATH`
+  (for example `/health` for API-only apps) and
+  `FLUID_EXPOSURE: "tailscale-only"` for internal apps with no public tunnel.
+- **Zero-bypass discipline:** never manual `docker compose up` for a CI-managed
+  app, never bypass CI/CD or pre-commit `make check`, never blank `${VAR:-}` over
+  `env_file`, never leave a broken or failing pipeline uninvestigated. Full
+  doctrine and CI error runbook: `~k/fluid/AGENTS.md`.
 
 ## Repo Creation
 
